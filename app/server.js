@@ -15,7 +15,7 @@ const pool = new Pool({
 
 app.get('/', (req, res) => {
   res.json({
-    message: 'Hello from EKS with CodePipeline by manju!',
+    message: 'Hello from EKS with CodePipeline by manju using terraform!',
     version: '1.0.0',
     timestamp: new Date().toISOString()
   });
