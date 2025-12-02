@@ -27,11 +27,11 @@ phases:
       - docker push $REPOSITORY_URI:$IMAGE_TAG
       - echo Deploying to EKS...
       - cd ../k8s
-      - |
-        sed -i "s|IMAGE_URI|$REPOSITORY_URI:$IMAGE_TAG|g" deployment.yaml
-        kubectl apply -f namespace.yaml
-        kubectl apply -f deployment.yaml
-        kubectl apply -f service.yaml
+      - echo "Updating deployment with image $REPOSITORY_URI:$IMAGE_TAG"
+      - sed "s|IMAGE_URI|$REPOSITORY_URI:$IMAGE_TAG|g" deployment.yaml > deployment-updated.yaml
+      - kubectl apply -f namespace.yaml
+      - kubectl apply -f deployment-updated.yaml
+      - kubectl apply -f service.yaml
       - echo Deployment completed!
 
 artifacts:
